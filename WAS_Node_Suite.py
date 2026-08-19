@@ -46,6 +46,7 @@ import os
 import random
 import re
 import requests
+import shutil
 import socket
 import subprocess
 import sys
@@ -217,7 +218,7 @@ was_conf_template = {
                     "sam_model_vitb_url": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth",
                     "history_display_limit": 36,
                     "use_legacy_ascii_text": False,
-                    "ffmpeg_bin_path": "/path/to/ffmpeg",
+                    "ffmpeg_bin_path": shutil.which("ffmpeg") or "/path/to/ffmpeg",
                     "ffmpeg_extra_codecs": {
                         "avc1": ".mp4",
                         "h264": ".mkv",
@@ -289,6 +290,11 @@ else:
 
     if update_config:
         updateSuiteConfig(was_config)
+
+ffmpeg_path = shutil.which("ffmpeg")
+if ffmpeg_path and was_config.get("ffmpeg_bin_path") == "/path/to/ffmpeg":
+    was_config["ffmpeg_bin_path"] = ffmpeg_path
+    updateSuiteConfig(was_config)
 
 
 loadAllowedDir()
